@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Panjabi Shop</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <div class="logo">S</div>
+          <div>
+            <div class="brandName" id="storeName">Smart Panjabi Shop</div>
+            <small id="storeSubtitle">স্টাইলিশ পাঞ্জাবি • WhatsApp অর্ডার</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="pill" title="সার্চ">
+            🔎
+            <input id="search" type="text" placeholder="সার্চ করুন..." />
+          </div>
+
+          <div class="pill" title="ক্যাটাগরি">
+            🧩
+            <select id="category">
+              <option value="all">সব ক্যাটাগরি</option>
+              <option value="Regular">Regular</option>
+              <option value="Premium">Premium</option>
+              <option value="Budget">Budget</option>
+            </select>
+          </div>
+
+          <button class="btn primary" id="openCart" type="button">
+            🛒 কার্ট <span class="badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="heroCard">
+        <div class="heroInner">
+          <div>
+            <h1>নতুন কালেকশন — আপনার পছন্দের পাঞ্জাবি এখন অনলাইনে</h1>
+            <p>
+              ছবি দেখে পছন্দ করুন। কার্টে যোগ করে এক ক্লিকে WhatsApp এ অর্ডার পাঠান।
+              পরে ফোন/মেসেজে কনফার্ম হবে।
+            </p>
+            <div class="chips">
+              <span class="chip">✅ কোয়ালিটি চেক</span>
+              <span class="chip">🚚 হোম ডেলিভারি</span>
+              <span class="chip">📱 WhatsApp অর্ডার</span>
+              <span class="chip">💸 ক্যাশ অন ডেলিভারি (যদি থাকে)</span>
+            </div>
+          </div>
+
+          <div class="heroRight">
+            <div class="heroStat"><span>দোকানের ঠিকানা</span><b id="storeDistrict">Natore</b></div>
+            <div class="heroStat"><span>সাপোর্ট</span><b>WhatsApp</b></div>
+            <div class="heroStat"><span>মোট প্রোডাক্ট</span><b id="stockCount">0+</b></div>
+            <div class="muted smallPad" id="storeAddressLine"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products -->
+  <main class="container">
+    <div class="muted" id="resultInfo" style="margin-top:10px;">লোড হচ্ছে…</div>
+    <section class="grid" id="grid"></section>
+
+    <div class="footerNote">
+      © <span id="year"></span> <span id="storeFooterName">Smart Panjabi Shop</span>
+      • Powered by Simple Store
+      <div class="debug muted" id="debug"></div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true">
+      <div class="panelHeader">
+        <h3>🛒 আপনার কার্ট</h3>
+        <button class="btn" id="closeCart" type="button">✖ বন্ধ</button>
+      </div>
+
+      <div class="panelBody" id="cartItems"></div>
+
+      <div class="panelFooter">
+        <div class="totalRow">
+          <span class="muted">মোট</span>
+          <b id="cartTotal">৳0</b>
+        </div>
+        <button class="btn primary" id="whatsappOrder" type="button">✅ WhatsApp এ অর্ডার পাঠান</button>
+        <div class="hint">নোট: WhatsApp এ পাঠানোর পরে দোকান থেকে কল/মেসেজ করে কনফার্ম হবে।</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalCard">
+      <div class="modalHeader">
+        <button class="btn modalClose" id="closeModal" type="button">✖</button>
+      </div>
+
+      <div class="modalTop">
+        <div class="modalImageWrap">
+          <img id="mImg" alt="Product image">
+          <span class="thumbTag" id="mTag">Premium</span>
+        </div>
+
+        <div class="modalBody">
+          <h2 id="mName">পাঞ্জাবি</h2>
+
+          <div class="kvs">
+            <span class="kv" id="mColor">রং: </span>
+            <span class="kv" id="mSize">সাইজ: </span>
+          </div>
+
+          <p id="mDesc">বর্ণনা</p>
+
+          <div class="priceRow">
+            <b id="mPrice">৳0</b>
+            <span class="muted miniText">SKU: <span id="mSku"></span></span>
+          </div>
+
+          <div class="modalActions">
+            <button class="btn buy" id="mAdd" type="button">➕ কার্টে যোগ করুন</button>
+            <button class="btn" id="mClose2" type="button">↩ ফিরে যান</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modalNote">
+        টিপস: GitHub Pages-এ ছবি না এলে Drive এ “Anyone with the link → Viewer” নিশ্চিত করুন।
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
